@@ -1,2 +1,1 @@
-# ControlsProtoUX
-
+# Evaluating UX in tech class
