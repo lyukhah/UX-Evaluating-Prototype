@@ -25,7 +25,7 @@ public class PrometeoCarController : MonoBehaviour
   [Space(20)]
   //[Header("CAR SETUP")]
   [Space(10)]
-  public Dropdown controlType;
+  public int controlType = 0;
   [Space(10)]
   [Range(20, 190)]
   public int maxSpeed = 190; //The maximum speed that the car can reach in km/h.
@@ -377,7 +377,7 @@ public class PrometeoCarController : MonoBehaviour
       }
 
 
-      if (controlType.value == 0) // 0 is for WASD controls
+      if (controlType == 0) // 0 is keyboard (1st in the dropdown)
       {
         if (Input.GetKey(KeyCode.A))
         {
@@ -388,7 +388,7 @@ public class PrometeoCarController : MonoBehaviour
           TurnRight();
         }
       }
-      else
+      else if (controlType == 1) // 1 means mouse (2nd in the dropdown)
       {
         // --- Mouse control section ---
         // Left mouse = accelerate

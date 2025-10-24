@@ -134,7 +134,8 @@ public class PrometeoEditor : Editor{
     //
     //
     //
-    EditorGUILayout.PropertyField(controlType, new GUIContent("Control Type: "));
+    string[] options = { "Keyboard", "Mouse"};
+    controlType.intValue = EditorGUILayout.Popup("Control Type:", controlType.intValue, options);
     maxSpeed.intValue = EditorGUILayout.IntSlider("Max Speed:", maxSpeed.intValue, 20, 190);
     maxReverseSpeed.intValue = EditorGUILayout.IntSlider("Max Reverse Speed:", maxReverseSpeed.intValue, 10, 120);
     accelerationMultiplier.intValue = EditorGUILayout.IntSlider("Acceleration Multiplier:", accelerationMultiplier.intValue, 1, 10);
